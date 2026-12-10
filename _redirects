@@ -1,2 +1,7 @@
-https://spike-mod-apk.netlify.app/* https://thespikemodapk.site/:splat 301!
-https://thespikemodapk.netlify.app/* https://thespikemodapk.site/:splat 301!
+# Redirects moved 11 Dec 2026 (P0 fix F1) — this file intentionally has no rules.
+# The old rules used full URLs as sources (https://spike-mod-apk.netlify.app/*)
+# which never match as Netlify path rules, so the duplicate stayed live (HTTP 200).
+# Redirects now live in:
+#   - vercel.json (primary — Vercel is the live host for thespikemodapk.site)
+#   - netlify.toml (host-conditioned 301s for the Netlify-served duplicate hosts)
+# Do not re-add rules here.

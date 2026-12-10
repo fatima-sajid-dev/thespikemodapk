@@ -1,0 +1,23 @@
+# Netlify redirect config — 11 Dec 2026 (P0 fix F1).
+# The live site is served by Vercel (see vercel.json, which is the primary
+# redirect mechanism). This file exists because the old Netlify deployment
+# still answers on spike-mod-apk.netlify.app (HTTP 200, full duplicate
+# homepage) — only Netlify can 301 traffic that Netlify itself serves, so
+# the netlify.app hosts are redirected here. Host conditions stop the rules
+# from ever firing on the canonical thespikemodapk.site host (no loop).
+# The old _redirects rules used full URLs as sources and never matched;
+# _redirects is now comments only — do not re-add rules there.
+
+[[redirects]]
+  from = "/*"
+  to = "https://thespikemodapk.site/:splat"
+  status = 301
+  force = true
+  conditions = { Host = "spike-mod-apk.netlify.app" }
+
+[[redirects]]
+  from = "/*"
+  to = "https://thespikemodapk.site/:splat"
+  status = 301
+  force = true
+  conditions = { Host = "thespikemodapk.netlify.app" }
